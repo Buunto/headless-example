@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Buunto headless example</title>
+		<style>
+			body {
+				font-family: system-ui, sans-serif;
+				max-width: 32rem;
+				margin: 2rem auto;
+				padding: 0 1rem;
+				line-height: 1.5;
+			}
+			label {
+				display: block;
+				margin-top: 1rem;
+				font-weight: 600;
+			}
+			select,
+			input,
+			button {
+				font: inherit;
+				width: 100%;
+				padding: 0.4rem;
+				box-sizing: border-box;
+			}
+			button {
+				margin-top: 1.5rem;
+				cursor: pointer;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			[hidden] {
+				display: none;
+			}
+			.hint {
+				color: #555;
+				font-size: 0.9rem;
+			}
+			#error {
+				color: #b00020;
+				white-space: pre-wrap;
+			}
+		</style>
+	</head>
+	<body>
+		<h1 id="product-title">Loading…</h1>
+		<img id="product-image" alt="" hidden />
+		<p id="product-price"></p>
+
+		<form id="form">
+			<div id="variant-field" hidden>
+				<label for="variant">Variant</label>
+				<select id="variant"></select>
+			</div>
+
+			<label for="quantity">Quantity</label>
+			<input id="quantity" type="number" min="1" value="1" required />
+
+			<div id="method-field" hidden>
+				<label for="method">Method</label>
+				<select id="method"></select>
+			</div>
+
+			<div id="location-field" hidden>
+				<label for="location">Location</label>
+				<select id="location"></select>
+			</div>
+
+			<div id="date-field" hidden>
+				<label for="date">Date</label>
+				<select id="date"></select>
+				<p id="cut-off" class="hint"></p>
+			</div>
+
+			<div id="time-slot-field" hidden>
+				<label for="time-slot">Time</label>
+				<select id="time-slot"></select>
+			</div>
+
+			<button id="submit" type="submit" disabled>Check out</button>
+		</form>
+
+		<p id="error" role="alert"></p>
+
+		<script type="module" src="./app.js"></script>
+	</body>
+</html>
